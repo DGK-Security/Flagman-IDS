@@ -1,0 +1,105 @@
+# Flagman configuration. Installed as /etc/flagman/flagman.toml.
+#
+# Every key is optional: delete a line and its default (shown here) applies.
+# A misspelled key is refused at start-up, with its name in the error.
+# After a change: sudo systemctl restart flagman
+
+[capture]
+# Interface to watch. Empty: the first interface that is up.
+# `flagmand interfaces` lists them.
+interface = ""
+# See all traffic reaching the network card, not only this machine's.
+promiscuous = true
+# Kernel capture buffer, in MiB. Raise it if the health strip shows drops.
+buffer_mib = 8
+
+[storage]
+path = "/var/lib/flagman/flagman.db"
+# Flows and traffic counts are deleted after this many days.
+flow_retention_days = 7
+# Incidents and their alerts are deleted after this many days.
+incident_retention_days = 90
+# At most this many connections are kept. Beyond it the oldest are deleted
+# early (checked every 10 s), so a flood cannot fill the disk. Incidents and
+# alerts are never deleted this way. Measured with 2000000: the database file
+# stays at about 550 MB during a flood. Plan about 300 bytes of disk per
+# connection allowed here.
+max_flows = 2000000
+
+[api]
+# Keep 127.0.0.1 so only this machine can open the dashboard. To open it
+# from another device, prefer an SSH tunnel:
+#   ssh -L 8750:127.0.0.1:8750 you@this-machine
+listen = "127.0.0.1:8750"
+# Plain HTTP remains loopback-only unless explicitly opted in. Prefer SSH tunneling.
+allow_insecure_remote = false
+# Created on first start, readable only by the flagman user.
+# `sudo flagmand token` prints the dashboard link.
+token_file = "/var/lib/flagman/api-token"
+# The built dashboard. Empty: serve the API only.
+ui_dir = "/usr/share/flagman/ui"
+
+[suricata]
+# Read Suricata's alerts if Suricata is installed (it is optional).
+enabled = true
+eve_path = "/var/log/suricata/eve.json"
+
+[detect]
+# Hosts whose behaviour is never reported by any detector, for example a
+# router or a monitoring server that scans the network on purpose. To
+# silence only one login, use ignore_logins under [detect.brute_force].
+ignore_sources = []
+# A finding closes after this many quiet seconds.
+finding_idle_secs = 120
+# A growing finding (a scan in progress) is updated at most this often.
+update_every_secs = 5
+
+[detect.port_scan]
+window_secs = 60
+# Distinct ports one host must try on another within the window.
+min_tcp_ports = 20
+min_udp_ports = 30
+
+[detect.host_sweep]
+window_secs = 60
+# Distinct local machines one host must probe within the window.
+min_hosts = 15
+
+[detect.brute_force]
+window_secs = 60
+# Failed connections to the same login service within the window: refused,
+# or closed within max_attempt_secs.
+min_attempts = 10
+# A connection open longer than this is a working session, not an attempt.
+max_attempt_secs = 30
+# The same, for servers on the internet: one of your devices guessing
+# passwords there. Higher, because your devices log in to internet servers
+# all the time (git over SSH, backups).
+outbound_min_attempts = 30
+# Set to true to watch only login services inside your network (then
+# outbound_min_attempts is not used).
+local_targets_only = false
+# FTP, SSH, Telnet, POP3, IMAP, SMB, MSSQL, MySQL, RDP, PostgreSQL, VNC
+ports = [21, 22, 23, 110, 143, 445, 1433, 3306, 3389, 5432, 5900]
+# Logins that are never reported, for example your own script that logs in
+# to a machine at home again and again. Only this source, target and port
+# are silenced; the source stays watched for everything else.
+# ignore_logins = [
+#   { source = "192.168.1.20", target = "192.168.1.10", port = 22 },
+# ]
+
+[incidents]
+# Alerts from the same host more than this many minutes apart start a new
+# incident.
+gap_minutes = 30
+
+[flows]
+# How long a silent conversation is kept before it is written out.
+tcp_idle_secs = 120
+udp_idle_secs = 60
+other_idle_secs = 30
+closed_linger_secs = 5
+# Long conversations are written out in pieces of this length.
+active_timeout_secs = 300
+# Memory guard: conversations tracked at once, at most.
+max_flows = 100000

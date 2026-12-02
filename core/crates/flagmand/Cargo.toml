@@ -1,0 +1,30 @@
+[package]
+name = "flagmand"
+description = "The Flagman daemon: captures traffic, runs detection, stores results and serves the dashboard."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+flagman-core.workspace = true
+flagman-capture.workspace = true
+flagman-store.workspace = true
+flagman-suricata.workspace = true
+flagman-api.workspace = true
+anyhow.workspace = true
+chrono.workspace = true
+clap.workspace = true
+ctrlc.workspace = true
+getrandom.workspace = true
+serde.workspace = true
+tokio.workspace = true
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+rusqlite.workspace = true
+tempfile.workspace = true

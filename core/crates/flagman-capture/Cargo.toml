@@ -1,0 +1,21 @@
+[package]
+name = "flagman-capture"
+description = "Packet sources: live capture from an interface (libpcap) or a capture file."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+flagman-core.workspace = true
+pcap.workspace = true
+thiserror.workspace = true
+
+# poll() on the capture socket: live capture is Unix only (see src/live.rs).
+[target.'cfg(unix)'.dependencies]
+rustix.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

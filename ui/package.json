@@ -1,0 +1,26 @@
+{
+  "name": "flagman-ui",
+  "private": true,
+  "license": "Apache-2.0",
+  "version": "0.1.0-rc.1",
+  "type": "module",
+  "description": "The Flagman dashboard: a Svelte web app served by flagmand.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "7.3.1",
+    "svelte": "5.57.3",
+    "svelte-check": "4.7.8",
+    "typescript": "6.0.3",
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

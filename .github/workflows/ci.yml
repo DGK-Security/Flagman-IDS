@@ -1,0 +1,108 @@
+# Every check a change must pass, and the release package it would produce.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A new push to the same branch cancels the run that is still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust:
+    name: Sensor (Rust)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: core
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install libpcap (needed to build the capture crate)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpcap-dev
+      - name: Install the Rust version pinned in rust-toolchain.toml
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: core
+      - name: Formatting
+        run: cargo fmt --all --check
+      - name: Lints (any warning fails)
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Tests
+        run: cargo test --workspace --locked
+
+  ui:
+    name: Dashboard (Svelte)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: ui
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - name: Install exact dependency versions
+        run: npm ci
+      - name: Type checks (any warning fails)
+        run: npm run check
+      - name: Unit tests
+        run: npm test
+      - name: Build
+        run: npm run build
+
+  deploy:
+    name: Installer and service files
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: deploy/linux
+    steps:
+      - uses: actions/checkout@v5
+      - name: Shell syntax
+        run: for f in *.sh test/*.sh; do bash -n "$f"; done
+      - name: Shell scripts (shellcheck)
+        run: shellcheck install.sh installer-snapshot.sh build-release.sh test/*.sh
+      - name: Installer snapshot and rollback tests
+        run: bash test/installer-snapshot.sh
+      - name: systemd unit
+        # verify needs the program the unit starts; a stand-in is enough.
+        run: |
+          sudo install -m 0755 /bin/true /usr/local/bin/flagmand
+          systemd-analyze verify ./flagman.service
+
+  package:
+    name: Release package
+    needs: [rust, ui, deploy]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install libpcap
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpcap-dev
+      - name: Install the Rust version pinned in rust-toolchain.toml
+        working-directory: core
+        run: rustup toolchain install
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Build the package
+        run: deploy/linux/build-release.sh
+      - name: Third-party notices are up to date
+        run: |
+          python3 deploy/linux/third-party-notices.py > /tmp/notices.md
+          diff -u THIRD_PARTY_NOTICES.md /tmp/notices.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flagman-linux-pro
+          path: |
+            dist/*.tar.gz
+            dist/*.tar.gz.sha256
+          if-no-files-found: error
