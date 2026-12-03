@@ -1,19 +1,67 @@
-# Flagman Pro
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="ui/public/flagman-flag-light.svg">
+    <img src="ui/public/flagman-flag-dark.svg" alt="Flagman logo" width="110">
+  </picture>
+</p>
 
-Flagman Pro is an open-source intrusion detection system for one computer
-on a home or small-office network, by DGK-Security. It runs on the machine
-it protects, watches that machine's network traffic, and tells you in plain
-language when a device sweeps the network for machines, tries many ports of
-a machine, or keeps trying to log in. No cloud, no account, no telemetry.
+<h1 align="center">Flagman</h1>
+
+<p align="center">
+  Open-source network intrusion detection that tells you, in plain language, what it saw.
+</p>
+
+Flagman is an open-source intrusion detection project by DGK-Security, an
+independent group of developers. It starts from a simple observation: most
+home and small-office networks have no intrusion detection at all. The tools
+that exist are powerful, but they are made for security teams. They need
+rules to tune, they report in jargon, and some of them send your data to a
+cloud service.
+
+We want the opposite. You install Flagman on your own machine in a few
+minutes and it watches the network quietly, keeping everything on that
+machine. When a device starts scanning or guessing passwords, Flagman tells
+you which device it was, what it did and what to check next.
+
+## Where Flagman is going
+
+Flagman is meant to become a family of sensors that share one detection
+engine and the same way of explaining what they find.
+
+| Product | Where it runs | Status |
+|---|---|---|
+| **Flagman Pro** | on one computer, watching its own traffic | **Linux: release candidate** · Windows: planned |
+| Flagman Edge | on a router or gateway, where it sees every device | planned |
+| Flagman Hub | collects and correlates events from several Flagman sensors | planned |
+| Flagman Fleet | manages many deployments: sensors, health, versions, configuration | planned |
+
+The planned products have no dates yet. Machine-learning detection is a
+separate research track and is not part of any release.
+
+Whatever the product, a few rules stay the same:
+
+- **Local first.** No cloud, no account, no telemetry.
+- **Headers, not contents.** Packet contents are never stored.
+- **Honest alerts.** Every finding comes with an explanation, and a
+  heuristic is called a heuristic, not proof of an attack.
+- **Open source**, under the Apache License 2.0.
+
+## Flagman Pro
+
+Flagman Pro is the first product. It protects one computer on a home or
+small-office network: it runs on that machine, watches its network traffic
+and warns you when a device sweeps the network for machines, tries many
+ports of a machine, or keeps trying to log in.
+
+Its first version is **Linux Pro**, available now as a release candidate.
 
 | Version | Platform | Status |
 |---|---|---|
 | **Linux Pro** | x86-64 Linux with systemd, tested on Ubuntu 24.04 LTS | **0.1.0-rc.1, release candidate**: [download](https://github.com/DGK-Security/Flagman-IDS/releases/tag/v0.1.0-rc.1) |
 | Windows Pro | Windows 10 and 11 | planned, not available yet |
 
-> **Linux Pro is the first version of Flagman Pro, and 0.1.0-rc.1 is a
-> release candidate for testing.** It is not a stable release and not a
-> certified security product. Read the
+> **0.1.0-rc.1 is a release candidate for testing.** It is not a stable
+> release and not a certified security product. Read the
 > [known limitations](docs/linux-pro/known-limitations.md) before you rely
 > on it, and tell us how it went on your machine.
 
@@ -59,7 +107,7 @@ an hour and a half on your own machine and network. Report what passed or
 failed in an [issue](https://github.com/DGK-Security/Flagman-IDS/issues);
 security problems go through [SECURITY.md](SECURITY.md) instead.
 
-## What it does
+## What Linux Pro does
 
 - Captures packet **headers only** (the first 160 bytes) with libpcap. Packet
   contents are never stored.
@@ -147,21 +195,6 @@ The installer never overwrites this file.
 
 Use Flagman only on networks you own or are allowed to monitor. It watches
 and explains; it does not block or change traffic.
-
-## The Flagman family
-
-Flagman Pro is the first product of the Flagman family. The others are
-planned, without dates, and are not part of this release:
-
-| Product | Purpose |
-|---|---|
-| **Flagman Pro** | this repository: detection on one computer (Linux now, Windows planned) |
-| Flagman Edge | detection on a router or gateway, which sees the traffic of every device |
-| Flagman Hub | collects and correlates events from several Flagman sensors |
-| Flagman Fleet | manages many deployments: sensor inventory, health, versions, configuration |
-
-Machine-learning detection is a separate research track and is **not** part
-of Linux Pro 0.1.0-rc.1.
 
 ## Repository layout
 

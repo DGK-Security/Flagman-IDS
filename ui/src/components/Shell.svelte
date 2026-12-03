@@ -5,6 +5,7 @@
   import { poll } from '../lib/poll.svelte';
   import { link, router } from '../lib/router.svelte';
   import HealthStrip from './HealthStrip.svelte';
+  import Logo from './Logo.svelte';
   import Settings from './Settings.svelte';
   import Overview from '../pages/Overview.svelte';
   import Incidents from '../pages/Incidents.svelte';
@@ -32,7 +33,7 @@
 <header>
   <div class="bar">
     <a class="brand" href="/" onclick={link}>
-      <img src="/favicon.svg" alt="" width="26" height="26" />
+      <Logo size={28} />
       <span>{t('app.name')}</span>
     </a>
     <nav aria-label={t('nav.main')}>

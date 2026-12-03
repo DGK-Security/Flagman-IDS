@@ -2,6 +2,7 @@
 <script lang="ts">
   import { t } from '../lib/i18n/index.svelte';
   import { saveToken, tokenFromHash } from '../lib/token';
+  import Logo from './Logo.svelte';
   import Settings from './Settings.svelte';
 
   let { refused, onsignin }: { refused: boolean; onsignin: () => void } = $props();
@@ -27,7 +28,7 @@
 <main class="signin">
   <div class="card box">
     <div class="brand">
-      <img src="/favicon.svg" alt="" width="32" height="32" />
+      <Logo size={40} />
       <div>
         <div class="name">{t('app.name')}</div>
         <div class="muted small">{t('app.tagline')}</div>
@@ -118,13 +119,13 @@
     padding-inline-start: 10px;
   }
   .primary {
-    background: var(--link);
-    color: #fff;
+    background: var(--brand);
+    color: var(--on-brand);
     border-color: transparent;
     font-weight: 600;
   }
   .primary:hover:not(:disabled) {
-    background: var(--link);
-    filter: brightness(1.1);
+    background: var(--brand);
+    filter: brightness(1.08);
   }
 </style>

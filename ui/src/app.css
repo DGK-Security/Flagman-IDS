@@ -18,7 +18,7 @@
   --axis: #c2c2c2;
   --border: rgba(11, 11, 11, 0.1);
   --link: #1757ac;
-  --focus: #257de0;
+  --focus: #e8590c;
 
   /* Categorical slots 1-5 (protocols: TCP, UDP, ICMP, ARP, other) */
   --series-1: #257de0;
@@ -38,6 +38,13 @@
   --critical: #dc3c3d;
   --good-text: #006c10;
 
+  /* Brand: the flag's orange, with navy text on it (6:1 contrast) */
+  --brand: #ff6b2c;
+  --on-brand: #0f1b2d;
+
+  /* Flag pole in the logo: navy on light, cream on dark */
+  --logo-pole: #0f1b2d;
+
   --radius: 10px;
   --font: system-ui, -apple-system, 'Segoe UI', 'Noto Sans', 'Noto Sans Arabic', Tahoma, sans-serif;
   --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
@@ -55,7 +62,7 @@
     --axis: #474747;
     --border: rgba(255, 255, 255, 0.1);
     --link: #84b9f3;
-    --focus: #519ced;
+    --focus: #ff6b2c;
     --series-1: #338ced;
     --series-2: #e76624;
     --series-3: #00a888;
@@ -64,6 +71,7 @@
     --series-1-wash: rgba(51, 140, 237, 0.12);
     --sev-low: #7f7f7f;
     --good-text: #53c556;
+    --logo-pole: #f7f3ea;
   }
 }
 
@@ -78,7 +86,7 @@
   --axis: #474747;
   --border: rgba(255, 255, 255, 0.1);
   --link: #84b9f3;
-  --focus: #519ced;
+  --focus: #ff6b2c;
   --series-1: #338ced;
   --series-2: #e76624;
   --series-3: #00a888;
@@ -87,6 +95,7 @@
   --series-1-wash: rgba(51, 140, 237, 0.12);
   --sev-low: #7f7f7f;
   --good-text: #53c556;
+  --logo-pole: #f7f3ea;
 }
 
 *,
